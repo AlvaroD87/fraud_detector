@@ -58,7 +58,7 @@ services:
     volumes:
       - ../04_backend/app:/app  # Live hot-reloading for Python code changes
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health_check')"]
       interval: 10s
       timeout: 5s
       retries: 5

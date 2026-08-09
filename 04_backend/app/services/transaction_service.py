@@ -10,3 +10,6 @@ class TransactionService:
     
     async def create_transaction_enriched(self, transaction_enriched: TransactionEnrichedCreate) -> TransactionDetailModel:
         return await self.repository.create_transaction_enriched(transaction_enriched)
+
+    async def get_fraud_transactions(self) -> list[TransactionDetailModel]:
+        return await self.repository.get_fraud_transactions()

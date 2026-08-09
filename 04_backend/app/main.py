@@ -7,7 +7,7 @@ app = FastAPI(title="Transaction Froud Detector")
 
 app.include_router(transaction_route.router)
 
-@app.get("/")
+@app.get("/health_check")
 def health_check():
     return {"status": "healthy"}
 
