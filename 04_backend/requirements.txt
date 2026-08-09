@@ -1,0 +1,6 @@
+fastapi[all]
+scalar_fastapi
+sqlmodel
+asyncpg
+alembic
+uvicorn[standard]

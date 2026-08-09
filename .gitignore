@@ -1,0 +1,6 @@
+venv
+**/.key_gcp_service
+00_docker/.env
+02_apache_beam_froud_detector/deploy.sh
+04_backend/.env
+**/__pycache__
