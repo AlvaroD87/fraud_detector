@@ -4,3 +4,4 @@ venv
 02_apache_beam_froud_detector/deploy.sh
 04_backend/.env
 **/__pycache__
+05_frontend/app/.env

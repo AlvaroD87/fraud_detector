@@ -76,6 +76,24 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+  frontend:
+    build:
+      context: ../05_frontend
+      dockerfile: Dockerfile
+    container_name: transactions_react_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - backend
+    volumes:
+      - ../05_frontend/app:/app
+      - /app/node_modules  # Prevents local node_modules from overwriting container dependencies
+
+
 volumes:
   postgres_data:
   pgadmin_data:

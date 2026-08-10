@@ -41,4 +41,4 @@ class TransactionRepository:
 
         result = await self.session.execute(query)
 
-        return result.scalars().all()
+        return result.unique().scalars().all()
