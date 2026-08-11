@@ -44,26 +44,32 @@ class FroudDetectorFn(beam.DoFn):
         tx_list = list(transactions)
         fraud_score = 0
         fraud_reasons = []
+        d_locations = {
+            "US": lambda usd : round(usd*915.49,0),
+            "UK": lambda gbp : round(gbp*1236.74,0),
+            "FR": lambda eur : round(eur*1054.52,0),
+            "CL": lambda cl : cl
+        }
+
+        # Detect fraud for location of transactions in the window
+        tx_locations = {tx["location"] for tx in tx_list} - {"CL"}
+        if len(tx_locations) > 0:
+            fraud_score += 0.3
+            fraud_reasons.append("foreing_transactions")
 
         # Detect fraud for speed of transactions in the window
         if len(tx_list) > 5:
             fraud_score += 0.3
             fraud_reasons.append("too_many_transactions")
-
+        
         # Detect fraud for amount of transactions in the window
-        if sum(tx["amount"] for tx in tx_list) > 1000:
+        for tx in tx_list:
+            tx["amount"] = d_locations[tx["location"]](tx["amount"])
+            tx["currency"] = "CL"
+
+        if sum(tx["amount"] for tx in tx_list) > 5000000:
             fraud_score += 0.3
             fraud_reasons.append("too_much_money")
-
-        # Detect fraud for location of transactions in the window
-        if len({tx["location"] for tx in tx_list}) > 1:
-            fraud_score += 0.3
-            fraud_reasons.append("too_many_locations")
-
-        # Detect fraud for currency of transactions in the window
-        if len({tx["currency"] for tx in tx_list}) > 1:
-            fraud_score += 0.3
-            fraud_reasons.append("too_many_currencies")
         
         enriched_data = {
             "user_id": user_id,
@@ -115,8 +121,8 @@ def run(argv=None):
             # 3. Apply Sliding Window (e.g., look back 60s, evaluate every 10s)
             | "ApplySlidingWindow" >> beam.WindowInto(
                 SlidingWindows(
-                    size=60,
-                    period=10,
+                    size=60*5,
+                    period=60*5,
                 )
             )
 

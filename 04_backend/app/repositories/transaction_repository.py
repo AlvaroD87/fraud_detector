@@ -36,7 +36,6 @@ class TransactionRepository:
                 TransactionDetailModel.froud_score > 0,
                 func.cardinality(TransactionDetailModel.froud_reasons) > 1
             )
-            .limit(20)
         )
 
         result = await self.session.execute(query)

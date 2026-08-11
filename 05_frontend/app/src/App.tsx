@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router"
-import FraudTransactionList from "./components/FraudTransactionList"
+import Dasboard from "./components/Dashboard"
 
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
     <BrowserRouter>
       <div className="w-full p-4">
         <Routes>
-          <Route path="/" element={<FraudTransactionList/>}/>
+          <Route path="/" element={<Dasboard/>}/>
         </Routes>
       </div>
     </BrowserRouter>
