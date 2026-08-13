@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useFraudTransactions } from '../hooks/useFraudTransactions'
 import { flexRender, tableFeatures, useTable, type ColumnDef } from '@tanstack/react-table'
 import type TransactionEnriched from '../interfaces/TransactionEnriched'

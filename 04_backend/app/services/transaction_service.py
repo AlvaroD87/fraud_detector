@@ -13,3 +13,6 @@ class TransactionService:
 
     async def get_fraud_transactions(self) -> list[TransactionDetailModel]:
         return await self.repository.get_fraud_transactions()
+
+    async def get_fraud_stats(self) -> dict[str, int]:
+        return await self.repository.get_fraud_stats()

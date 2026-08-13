@@ -1,3 +1,4 @@
+import FraudPieChart from "./FraudPieChart"
 import FraudTransactionList from "./FraudTransactionList"
 
 const Dasboard = () => {
@@ -9,8 +10,9 @@ const Dasboard = () => {
             </div>
 
             {/* Right half placeholder */}
-            <div className="w-1/2 h-full flex items-center justify-center p-4 text-slate-400">
-                <span>Select a transaction to view details</span>
+            <div className="w-1/2 h-1/2 flex items-center justify-center p-4 text-slate-400">
+                {/* <span>Select a transaction to view details</span> */}
+                <FraudPieChart/>
             </div>
         </div>
     )

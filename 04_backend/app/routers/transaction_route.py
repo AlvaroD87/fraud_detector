@@ -19,3 +19,7 @@ async def create_transaction_enriched(transaction_enriched: TransactionEnrichedC
 @router.get("/get-fraud-transactions", response_model=list[TransactionEnrichedResponse], status_code=status.HTTP_200_OK)
 async def get_fraud_transactions(service:ServiceDep):
     return await service.get_fraud_transactions()
+
+@router.get("/get-fraud-stats", response_model=dict[str, int], status_code=status.HTTP_200_OK)
+async def get_fraud_stats(service:ServiceDep):
+    return await service.get_fraud_stats()

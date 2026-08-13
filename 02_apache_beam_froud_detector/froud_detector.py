@@ -121,8 +121,8 @@ def run(argv=None):
             # 3. Apply Sliding Window (e.g., look back 60s, evaluate every 10s)
             | "ApplySlidingWindow" >> beam.WindowInto(
                 SlidingWindows(
-                    size=60*5,
-                    period=60*5,
+                    size=60,
+                    period=60,
                 )
             )
 
